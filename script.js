@@ -107,7 +107,7 @@ document.getElementById("email").addEventListener("blur", () => {
 ////////////////////////////
 const validTelefone = (telefone) => {
     const valor = telefone.trim();
-    
+
     if (!/^\d+$/.test(valor)) {
         return false;
     }
@@ -153,6 +153,64 @@ document.getElementById("telefone").addEventListener("blur", () => {
         hideTelefoneError();
     } else {
         toggleTelefoneError();
+    }
+
+});
+
+////////////////////////////
+const validData = (data) => {
+    const valor = data.trim();
+
+    const match = valor.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (!match) {
+        return false;
+    }
+
+    const dia = parseInt(match[1], 10);
+    const mes = parseInt(match[2], 10) - 1; 
+    const ano = parseInt(match[3], 10);
+
+    const dataNascimento = new Date(ano, mes, dia);
+    if (
+        dataNascimento.getFullYear() !== ano ||
+        dataNascimento.getMonth() !== mes ||
+        dataNascimento.getDate() !== dia
+    ) {
+        return false;
+    }
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    if (dataNascimento > hoje || ano < 1900) {
+        return false;
+    }
+
+    return true;
+};
+
+function toggleDataError() {
+    document.getElementById("nascimento-grupo").classList.add("error");
+}
+
+function hideDataError() {
+    document.getElementById("nascimento-grupo").classList.remove("error");
+}
+
+document.getElementById("data").addEventListener("blur", () => {
+    const data = document.getElementById("data").value;
+
+    if (data.trim() === "") {
+        hideDataError();
+        return;
+    }
+
+    const isValid = validData(data);
+
+    if (isValid) {
+        hideDataError();
+    } else {
+        toggleDataError();
     }
 
 });
