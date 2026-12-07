@@ -65,3 +65,41 @@ document.getElementById("cpf").addEventListener("blur", () => {
     validcpf(cpf);
 
 });
+
+///////////////////////////
+
+const validEmail = (email) => {
+    const regex = /^[^\s]+@[^\s]+\.[^\s]+$/;
+    return regex.test(email);
+}
+
+function toggleEmailError() {
+    document.getElementById("email-grupo").classList.add("error");
+    
+}
+
+function hideEmailError() {
+    document.getElementById("email-grupo").classList.remove("error");
+    
+}
+
+document.getElementById("email").addEventListener("blur", () => {
+
+    const email = document.getElementById("email").value;
+
+    if (email.trim() === "") {
+        hideEmailError();
+        return;
+    }
+
+    const isValid = validEmail(email);
+
+    if(isValid) {
+    hideEmailError();
+    } else {
+    toggleEmailError();
+    }
+
+    validEmail(email);
+
+});
