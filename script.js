@@ -103,3 +103,56 @@ document.getElementById("email").addEventListener("blur", () => {
     validEmail(email);
 
 });
+
+////////////////////////////
+const validTelefone = (telefone) => {
+    const valor = telefone.trim();
+    
+    if (!/^\d+$/.test(valor)) {
+        return false;
+    }
+
+    if (valor.length !== 10 && valor.length !== 11) {
+        return false;
+    }
+
+    if (!/^[1-9]{2}/.test(valor)) {
+        return false;
+    }
+
+    if (valor.length === 11 && valor[2] !== "9") {
+        return false;
+    }
+
+    if (/^(\d)\1+$/.test(valor)) {
+        return false;
+    }
+
+    return true;
+};
+
+function toggleTelefoneError() {
+    document.getElementById("telefone-grupo").classList.add("error");
+}
+
+function hideTelefoneError() {
+    document.getElementById("telefone-grupo").classList.remove("error");
+}
+
+document.getElementById("telefone").addEventListener("blur", () => {
+    const telefone = document.getElementById("telefone").value;
+
+    if (telefone.trim() === "") {
+        hideTelefoneError();
+        return;
+    }
+
+    const isValid = validTelefone(telefone);
+
+    if (isValid) {
+        hideTelefoneError();
+    } else {
+        toggleTelefoneError();
+    }
+
+});
