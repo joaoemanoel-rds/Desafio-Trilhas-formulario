@@ -1,7 +1,7 @@
 <h1 align="center" style="font-weight: bold;">Formulário de Inscrição Programa TRILHAS 2026📄</h1>
 
 <p align="center">
- <a href="#tech">Technologies</a> • 
+ <a href="#tech">Technologies</a> 
 </p>
 
 <p align="center">
